@@ -1,0 +1,37 @@
+# Django : Python based fullstack framework, battery included(predefined models)
+# fullstack - Backend(data, data handling, api, database) and frontend(user interface)
+
+# Architecture:
+# MVT: Model, View, Templates
+# Model: Database, Table, datatypes
+# Views: logics, data manipulations, acts as a middleman between model and templates
+# Templates: frontend, user interface, html, css, static file
+
+
+# Virtual Environment
+# install Virtual Environment
+pip install virtualenv
+
+# Create Virtual Environment
+python -m venv env/venv               # 'env' is the name of virtual Environment
+or,
+virtualenv env/venv                   # 'env' is the name of virtual Environment
+
+# activate virtual environment
+env/Scripts/activate (win)
+
+source env\bin\activate       (ios, linux)
+
+# install Django
+- pip install django
+
+# create project
+django-admin startproject project_name .           ['.' is optional.]
+- without '.' : project -> manage.py,project -> other files
+- with '.' : manage.py, project-> other files
+
+# run project/ run server
+python manage.py runserver
+
+# create app
+python manage.py startapp app_name
