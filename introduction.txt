@@ -35,3 +35,27 @@ python manage.py runserver
 
 # create app
 python manage.py startapp app_name
+
+# ORM: Object Relational Mapper
+
+# GET all data of a table/model
+model_name.objects.all()                     # SELECT * FROM Todolist;
+
+# CRUD operation
+# Create:
+model_name.objects.create(title = "...", description="....", compelete="....", fields = "....")
+
+# Retrieve: Single data fetch/GET
+a = model_name.objects.get(id=2)
+
+# Update: 
+a = model_name.objects.get(id=2)
+a.field_name = "updated data"
+a.save()
+
+# Delete:
+- fetch single data
+- a.delete()
+
+# Filtering
+model_name.objects.filter(id>10)
