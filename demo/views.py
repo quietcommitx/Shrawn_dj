@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .models import Todolist
 # Create your views here.
@@ -65,14 +65,28 @@ def todolist(request):
    }
    return render(request, 'task.html', context)
 
-# PUT:
-#    title with previous data
-#    description with previous data
-#    status with updated data
+def task_create(request):
+   if request.method == 'POST':
+      title = request.POST.get('title')
+      ip_description = request.POST.get('description')
+      if title == '' or ip_description == '':
+         context = {
+            "error": "Empty field. Data required."
+         }
+         return render(request, 'create.html', context)
+      Todolist.objects.create(title = title, description = ip_description)
+      return redirect('/tasks/')
+   return render(request, 'create.html')
 
-# PATCH:
-#    status = True
 
-# todo:
-# function, url for create
-# create a html page containing form for Task creation
+# {
+#    "key" : "user input value"
+# }
+
+# a = {
+#    "title" : "testing",
+#    "description" : "testing description"
+# }
+
+# a['age']        # program end 
+# a.get('age')      # graceful handliing of invalid keys
